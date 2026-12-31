@@ -1,0 +1,38 @@
+name: FrameAnim
+options:
+  bundleIdPrefix: com.godlights
+  deploymentTarget: { iOS: "16.4" }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGNING_ALLOWED: "NO"
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "2"
+targets:
+  FrameAnim:
+    type: application
+    platform: iOS
+    sources: [Sources, { path: icons, buildPhase: resources }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.godlights.frameanim
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+  EngineTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: FrameAnim }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: "YES" } }
+  FlowTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: FrameAnim }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: "YES" } }
+schemes:
+  FrameAnim:
+    build: { targets: { FrameAnim: all } }
+    test: { targets: [EngineTests, FlowTests] }
