@@ -60,7 +60,6 @@ struct EditorView: View {
             }
             .overlay(alignment: .top) {
                 VStack(spacing: 10) {
-                    if editor.options.tool == .select && !editor.selection.isEmpty && editor.pathMode == .off && !editor.playing { SelectionBar(editor: editor) }
                     if let text = editor.toast {
                         Text(text).font(.callout).padding(.horizontal, 16).padding(.vertical, 10)
                             .background(.regularMaterial, in: Capsule()).allowsHitTesting(false).transition(.opacity)
@@ -69,7 +68,10 @@ struct EditorView: View {
                 .padding(10)
                 .animation(.default, value: editor.toast)
             }
-            .overlay(alignment: .bottom) { if editor.pathMode != .off { PathPanel(editor: editor).padding(10) } }
+            .overlay(alignment: .bottom) {
+                if editor.pathMode != .off { PathPanel(editor: editor).padding(10) }
+                else if editor.options.tool == .select && !editor.selection.isEmpty && !editor.playing { SelectionBar(editor: editor).padding(10) }
+            }
             .overlay { if editor.preparing { ProgressView("준비 중").padding(20).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14)) } }
     }
 }
