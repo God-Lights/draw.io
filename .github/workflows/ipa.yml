@@ -21,7 +21,7 @@ jobs:
           mkdir -p out/Payload && cp -R build/Build/Products/Release-iphoneos/FrameAnim.app out/Payload/
           APP=out/Payload/FrameAnim.app
           lipo -info $APP/FrameAnim; plutil -p $APP/Info.plist
-          codesign -dv $APP 2>&1 | grep "not signed"
+          (codesign -dv $APP 2>&1 || true) | grep "not signed"
           (cd out && zip -qry FrameAnim-unsigned.ipa Payload && unzip -l FrameAnim-unsigned.ipa)
       - uses: actions/upload-artifact@v4
         with: { name: FrameAnim-unsigned-ipa, path: out/FrameAnim-unsigned.ipa }
